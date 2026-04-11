@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".calculadora">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#171A21"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVolverCalc"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="volverAMain"
+            android:text="Volver"
+            android:textColor="#FFFFFF"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHistorial"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:text="H"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:cornerRadius="24dp"
+            android:padding="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/THistorial"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text=""
+            android:textColor="#8A929A"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toTopOf="@id/TResultado"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/TResultado"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="end"
+            android:text="0"
+            android:textColor="#FFFFFF"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/GridTeclado"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.gridlayout.widget.GridLayout
+            android:id="@+id/GridTeclado"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:columnCount="4"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAC"
+                style="@style/CalcButton.Accion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="limpiar"
+                android:text="AC"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBorrar"
+                style="@style/CalcButton.Accion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="borrar"
+                android:text="B"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPorcentaje"
+                style="@style/CalcButton.Accion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="porcentaje"
+                android:text="%"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDividir"
+                style="@style/CalcButton.Operacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="dividir"
+                android:text="÷"
+                app:layout_columnWeight="1" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn7"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t7"
+                android:text="7"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn8"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t8"
+                android:text="8"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn9"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t9"
+                android:text="9"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMultiplicar"
+                style="@style/CalcButton.Operacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="multiplicar"
+                android:text="x"
+                app:layout_columnWeight="1" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn4"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t4"
+                android:text="4"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn5"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t5"
+                android:text="5"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn6"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t6"
+                android:text="6"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnResta"
+                style="@style/CalcButton.Operacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="restar"
+                android:text="-"
+                app:layout_columnWeight="1" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn1"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t1"
+                android:text="1"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn2"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t2"
+                android:text="2"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn3"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t3"
+                android:text="3"
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSuma"
+                style="@style/CalcButton.Operacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="sumar"
+                android:text="+"
+                app:layout_columnWeight="1" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn0"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="t0"
+                android:text="0"
+                app:layout_columnSpan="2"
+                app:layout_columnWeight="2" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPunto"
+                style="@style/CalcButton.Numero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="punto"
+                android:text="."
+                app:layout_columnWeight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnIgual"
+                style="@style/CalcButton.Igual"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="igual"
+                android:text="="
+                app:layout_columnWeight="1" />
+
+        </androidx.gridlayout.widget.GridLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
