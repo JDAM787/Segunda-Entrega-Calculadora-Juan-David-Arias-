@@ -34,7 +34,19 @@ public class AdminRegistroActivity extends AppCompatActivity {
             String pass = etContrasena.getText().toString().trim();
 
             if (!user.isEmpty() && !pass.isEmpty()) {
+                // Guardar en memoria
                 DataRepository.agregarCredencial(new Credencial(user, pass));
+                
+                // Guardar en archivo (persistencia)
+                try {
+                    java.io.OutputStreamWriter osw = new java.io.OutputStreamWriter(openFileOutput(user, android.content.Context.MODE_PRIVATE));
+                    osw.write(pass);
+                    osw.flush();
+                    osw.close();
+                } catch (Exception e) {
+                    Toast.makeText(this, "Error al guardar el archivo", Toast.LENGTH_SHORT).show();
+                }
+
                 Toast.makeText(this, "Usuario registrado exitosamente", Toast.LENGTH_SHORT).show();
                 etUsuario.setText("");
                 etContrasena.setText("");
