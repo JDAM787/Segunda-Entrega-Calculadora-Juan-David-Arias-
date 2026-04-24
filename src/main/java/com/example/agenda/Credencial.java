@@ -1,6 +1,7 @@
 package com.example.agenda;
+import java.io.Serializable;
 
-public class Credencial {
+public class Credencial implements Serializable {
     private String usuario;
     private String contrasena;
 

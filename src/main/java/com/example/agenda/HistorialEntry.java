@@ -1,6 +1,7 @@
 package com.example.agenda;
+import java.io.Serializable;
 
-public class HistorialEntry {
+public class HistorialEntry implements Serializable {
     private String operacion;
     private String resultado;
 

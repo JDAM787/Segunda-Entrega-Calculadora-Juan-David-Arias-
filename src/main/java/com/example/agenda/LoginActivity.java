@@ -20,6 +20,9 @@ public class LoginActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
 
+        // Cargar los datos desde los archivos al iniciar
+        DataRepository.cargarDatos(this);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -40,8 +43,6 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-
-
             if ("admin".equals(user) && "admin".equals(pass)) {
                 ingresar(user);
                 return;
@@ -50,27 +51,10 @@ public class LoginActivity extends AppCompatActivity {
             ArrayList<Credencial> credenciales = DataRepository.getListaCredenciales();
             boolean valido = false;
 
-            // 1. Intentar validar leyendo desde el archivo (persistencia)
-            try {
-                java.io.InputStreamReader isr = new java.io.InputStreamReader(openFileInput(user));
-                java.io.BufferedReader br = new java.io.BufferedReader(isr);
-                String passGuardada = br.readLine();
-                if (passGuardada != null && passGuardada.equals(pass)) {
+            for (Credencial c : credenciales) {
+                if (c.getUsuario().equals(user) && c.getContrasena().equals(pass)) {
                     valido = true;
-                }
-                br.close();
-                isr.close();
-            } catch (Exception e) {
-                // El archivo no existe o hubo un error, se intentará con la lista en memoria
-            }
-
-            // 2. Si no se encontró en archivo, validar con la lista en memoria
-            if (!valido) {
-                for (Credencial c : credenciales) {
-                    if (c.getUsuario().equals(user) && c.getContrasena().equals(pass)) {
-                        valido = true;
-                        break;
-                    }
+                    break;
                 }
             }
 

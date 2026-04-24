@@ -1,9 +1,10 @@
 package com.example.agenda;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Usuario {
+public class Usuario implements Serializable {
     private String nombre, apellido, email, sexo, telefono;
     private int cedula;
     private ArrayList<ItemOpcion> hobbies;

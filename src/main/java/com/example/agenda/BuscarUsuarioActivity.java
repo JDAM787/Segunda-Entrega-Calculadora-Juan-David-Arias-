@@ -92,6 +92,7 @@ public class BuscarUsuarioActivity extends AppCompatActivity {
                     
                     Usuario nuevoUsuario = new Usuario(nombre, apellido, cedula, email, telefono, sexo, hobbiesFinales);
                     DataRepository.agregarUsuario(nuevoUsuario);
+                    DataRepository.guardarDatos(BuscarUsuarioActivity.this);
                     
                     Toast.makeText(BuscarUsuarioActivity.this, "Usuario añadido correctamente", Toast.LENGTH_SHORT).show();
                     limpiarCampos();

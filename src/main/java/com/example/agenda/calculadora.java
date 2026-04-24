@@ -137,6 +137,7 @@ public class calculadora extends AppCompatActivity {
 
 
             DataRepository.agregarHistorialCalculadora(new HistorialEntry(THistorial.getText().toString(), resultadoFormateado));
+            DataRepository.guardarDatos(this);
 
             TResultado.setText(resultadoFormateado);
         } catch (Exception ex) {
